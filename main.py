@@ -22,6 +22,10 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(EXCUSE + "\n")
+    # Read it back: the file on disk must be byte-for-byte the excuse.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == EXCUSE + "\n", "written entry does not match the excuse"
 
 
 if __name__ == "__main__":
